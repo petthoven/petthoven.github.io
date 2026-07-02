@@ -1,0 +1,35 @@
+# =============================================================================
+# about.yaml — the "About" section: heading, paragraphs, and focus-area chips.
+# =============================================================================
+
+# Small numbered kicker above the section title. Plain text. Keep the "NN /" prefix style.
+section_index: "01 / About"
+
+# Section heading (h2). Plain text, one line.
+heading: "Where art direction meets the frame budget"
+
+# Body paragraphs, in order. Plain text; wrap a phrase in **double asterisks**
+# to render it bold/highlighted. 2–4 paragraphs recommended.
+paragraphs:
+  - "I started as a UI artist who got tired of asking engineers for 'just one more easing curve' — so I learned to write it myself. Seven years later I'm the person teams call when **the art vision and the frame budget disagree**."
+  - "Day to day that means **shaders, VFX, and UI motion systems**: stylized water that costs half a millisecond, screen transitions that hide loading, and design-token pipelines so a rebrand doesn't mean re-exporting 400 sprites."
+  - "I'm happiest building **tools for artists** — timeline editors, batch exporters, and preview harnesses that turn a day of back-and-forth into a slider an artist can drag."
+
+# Title of the focus-areas card (right column). Plain text; emoji prefix welcome.
+focus_title: "🎨 Areas I work across"
+
+# Focus-area chips. label: short skill/area name (1–3 words).
+# highlight: true renders the chip in the accent style (use for at most 1–2 chips).
+focus_areas:
+  - label: "Shaders & VFX"
+    highlight: true      # accent-colored chip
+  - label: "UI motion"
+    highlight: false
+  - label: "Art pipelines"
+    highlight: false
+  - label: "Design tokens"
+    highlight: false
+  - label: "Artist tooling"
+    highlight: false
+  - label: "Optimization"
+    highlight: false

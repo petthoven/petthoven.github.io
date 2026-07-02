@@ -1,0 +1,23 @@
+# =============================================================================
+# contact.yaml — the "Contact" section card and the footer line.
+# =============================================================================
+
+# Small numbered kicker above the contact heading. Plain text.
+section_index: "05 / Contact"
+
+# Big contact heading (h2). Plain text, one line, keep it inviting.
+heading: "Let's make something fun"
+
+# Short paragraph under the heading. Plain text, 1–2 sentences.
+message: "Open to gameplay and tools roles, jam teams, and open-source collaboration. Email is the fastest way to reach me."
+
+# Email shown on the big CTA button (also used as its mailto: target).
+# Usually the same as site.yaml email, but can differ (e.g. a work address).
+email: "jamie.codewell@example.com"
+
+# Text on the CTA button, shown before the email. Plain text; emoji welcome. "" for none.
+button_prefix: "✉️"
+
+# Footer credit line, rendered as "© <year> <footer_credit>". Plain text.
+# The year is inserted automatically by scripts/main.js.
+footer_credit: "Jamie Codewell · Gameplay Programmer"

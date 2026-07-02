@@ -1,0 +1,4 @@
+# experience.csv — one row per job, newest first. Columns: company,role,location,start_date,end_date,description,logo_file — see experience.csv.md for full column docs. Lines starting with # are ignored by the parser.
+company,role,location,start_date,end_date,description,logo_file
+Pixel Forge Studio,Gameplay Programmer,Da Nang · Vietnam,2022-03,present,"Own the character controller, combat feel, and designer-facing tuning tools on a stylized action roguelite. Cut prototype-to-playable time from weeks to days with an in-editor encounter sandbox.",pixel-forge.png
+Indie Collective,Game Developer (contract),Remote,2019-06,2022-02,"Shipped three small commercial titles end-to-end with a two-person team — code, build pipeline, store submission, and post-launch patches. Built a shared Unity starter kit reused across all projects.",indie-collective.png

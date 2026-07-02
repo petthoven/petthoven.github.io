@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96" width="96" height="96">
+  <!-- Petthoven Crew — pixel-paw team mark -->
+  <rect x="4" y="4" width="88" height="88" fill="#20140b"/>
+  <rect x="4" y="4" width="88" height="88" fill="none" stroke="#f36a22" stroke-width="4"/>
+  <!-- paw pad -->
+  <rect x="34" y="48" width="28" height="22" fill="#f36a22"/>
+  <rect x="30" y="52" width="36" height="14" fill="#f36a22"/>
+  <!-- toes -->
+  <rect x="24" y="32" width="12" height="12" fill="#ff9145"/>
+  <rect x="42" y="26" width="12" height="12" fill="#ffd21a"/>
+  <rect x="60" y="32" width="12" height="12" fill="#ff9145"/>
+  <!-- glint -->
+  <rect x="38" y="52" width="6" height="6" fill="#ffd21a"/>
+</svg>

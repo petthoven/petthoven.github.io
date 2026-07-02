@@ -1,0 +1,65 @@
+# =============================================================================
+# site.yaml — identity, hero content, social links, and active theme.
+# Every field below is read at page load by scripts/main.js.
+# Keys are snake_case. Quote all string values.
+# =============================================================================
+
+# Full display name shown in the hero section and nav logo. Plain text, max 40 chars.
+name: "Linh Pham"
+
+# Browser tab title. Plain text. Convention: "<name> — <role>".
+title: "Linh Pham — Technical Artist · UI Engineer"
+
+# Short professional role line under the name in the hero. Plain text.
+# The part before the first "·" is rendered bold.
+role: "Technical Artist · UI Engineer"
+
+# One-to-two sentence tagline paragraph in the hero. Plain text, ~200 chars max.
+tagline: "I live in the space between art and engineering — shaders, UI motion, and pipelines that let artists ship beautiful things without waiting on a programmer."
+
+# Two-letter monogram shown in the square nav logo mark. Exactly 2 uppercase letters.
+logo_initials: "LP"
+
+# City / country line shown in the hero meta row. Plain text.
+location: "Hanoi, Vietnam"
+
+# Public contact email. Used in the hero meta row and the nav CTA mailto link.
+email: "linh.pham@example.com"
+
+# Availability banner text in the small pill above the name. Plain text, short.
+# Leave as "" (empty quotes) to hide the pill.
+availability: "Open for tech-art collabs & talks"
+
+# Path to the hero portrait image, relative to this member's folder.
+# Recommended: 4:5 portrait JPEG, >= 600px wide, placed in assets/about/.
+photo: "assets/about/portrait.jpg"
+
+# Short caption chip overlaid on the bottom of the portrait. Plain text. "" to hide.
+photo_caption: "Making pixels behave since 2018"
+
+# Active visual theme. Must match a CSS filename (without .css) inside styles/themes/.
+# Example: "default" loads styles/themes/default.css. Changing ONLY this value
+# (plus adding the matching theme file) reskins the whole page.
+# This member uses the "retro-arcade" demo theme created by the
+# update-portfolio-style Claude Skill — see styles/themes/retro-arcade.css.
+theme: "retro-arcade"
+
+# Hero stats row: up to 4 entries, each a big value + small label.
+# value: short display string (numbers/symbols OK). label: what it measures.
+stats:
+  - value: "30+"         # big highlighted figure
+    label: "Shaders in production"   # small caption under the figure
+  - value: "5"
+    label: "Titles shipped"
+  - value: "7 yrs"
+    label: "Tech art & UI"
+
+# Social / external links. Rendered in the nav and footer.
+# label: display text. url: full https:// URL (or mailto:).
+social_links:
+  - label: "ArtStation"
+    url: "https://www.artstation.com/example-linhpham"
+  - label: "GitHub"
+    url: "https://github.com/example-linhpham"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/example-linhpham"

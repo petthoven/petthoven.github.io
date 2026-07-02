@@ -1,0 +1,42 @@
+# =============================================================================
+# skills.yaml — the "Skills" section: grouped skill cards with pill chips.
+# =============================================================================
+
+# Small numbered kicker above the section title. Plain text.
+section_index: "04 / Skills"
+
+# Section heading (h2). Plain text, one line.
+heading: "Tools of the trade"
+
+# Skill groups — each becomes one card in a 2-column grid. 2–4 groups recommended.
+groups:
+  # title: card heading (1–3 words). Plain text.
+  # icon: single emoji shown in the card's icon square. Alternatively, a filename
+  #       inside assets/skills/icons/ (e.g. "unity.svg") to use an image icon.
+  # items: list of pill labels, each a short plain-text skill name.
+  - title: "Languages"
+    icon: "⌨️"
+    items:
+      - "C#"
+      - "GDScript"
+      - "TypeScript"
+      - "Lua"
+  - title: "Engines"
+    icon: "🎮"
+    items:
+      - "Unity"
+      - "Godot"
+  - title: "Gameplay & feel"
+    icon: "🕹️"
+    items:
+      - "Character controllers"
+      - "Camera systems"
+      - "Input buffering"
+      - "Tweening & juice"
+  - title: "Workflow"
+    icon: "🛠️"
+    items:
+      - "Editor tooling"
+      - "Git & CI"
+      - "Playtest pipelines"
+      - "Profiling"

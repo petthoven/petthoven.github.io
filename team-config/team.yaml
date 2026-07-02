@@ -1,0 +1,36 @@
+# =============================================================================
+# team.yaml — team identity and the member registry for the home page.
+# Read at page load by /scripts/team-home.js. Keys are snake_case.
+# Adding a member card = adding one entry to `members:` below
+# (after creating their folder under /members/<slug>/).
+# =============================================================================
+
+# Team display name, shown as the home page title and hero heading. Plain text.
+team_name: "Petthoven Crew"
+
+# Short one-line tagline under the team name. Plain text.
+tagline: "A small team shipping mobile games from Vietnam"
+
+# 1–2 sentence team description shown under the tagline. Plain text.
+description: "Gameplay engineers, tech artists, and toolsmiths who have shipped shooters, sims, and sandboxes to hundreds of millions of players — collected here in one portfolio."
+
+# Path to the team logo, relative to the repo root. SVG or PNG in /shared-assets/.
+logo: "shared-assets/team-logo.svg"
+
+# Members shown on the home page, in display order (top-left first).
+# For each member:
+#   slug: folder name under /members/ (kebab-case, must match exactly).
+#         The card links to members/<slug>/ and pulls the photo from
+#         members/<slug>/assets/about/portrait.jpg.
+#   name: display name on the card. Plain text.
+#   role: one-line role shown under the name. Plain text.
+#   blurb: optional one-sentence hook on the card. Plain text, "" to hide.
+members:
+  - slug: "minh-tran"
+    name: "Minh Tran"
+    role: "Senior Gameplay Engineer"
+    blurb: "Combat systems and live-ops tech for mobile shooters."
+  - slug: "linh-pham"
+    name: "Linh Pham"
+    role: "Technical Artist · UI Engineer"
+    blurb: "Shaders, UI motion, and pipelines artists actually enjoy."
