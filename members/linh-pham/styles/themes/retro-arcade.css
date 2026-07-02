@@ -1,0 +1,157 @@
+/* =============================================================================
+   themes/retro-arcade.css — "Retro Arcade" skin.
+   Demo theme produced by the update-portfolio-style Claude Skill.
+   CRT-cabinet vibes: near-black blue-violet screens, neon magenta/cyan phosphor
+   glow, scanlines, hard pixel corners, and a marquee-style hero.
+   ART STYLE ONLY — no layout/grid/spacing rules (those live in base.css).
+   Activated via `theme: "retro-arcade"` in config/site.yaml.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=IBM+Plex+Mono:wght@400;500;600&family=VT323&display=swap');
+
+:root {
+  /* -- typography -- */
+  --font-display: 'Press Start 2P', monospace;
+  --font-body: 'IBM Plex Mono', monospace;
+  --font-mono: 'VT323', monospace;
+  --heading-tracking: 0px;
+
+  /* -- surfaces & text -- */
+  --bg: #07040f;
+  --bg-2: #04020a;
+  --surface: #0e0821;
+  --surface-2: #171033;
+  --border: rgba(255, 45, 240, 0.25);
+  --border-strong: rgba(255, 45, 240, 0.6);
+  --text: #e8e6ff;
+  --muted: #a9a3d9;
+  --muted-2: #6f68a8;
+
+  /* -- brand: neon phosphor -- */
+  --primary: #ff2df0;             /* magenta */
+  --primary-2: #ff7df7;
+  --accent-alt: #2dfcff;          /* cyan — stats, timeline dots */
+  --on-primary: #14002a;
+  --live-dot: #39ff14;            /* arcade green */
+  --grad: linear-gradient(135deg, #ff2df0 0%, #b32dff 55%, #2dfcff 100%);
+  --grad-soft: linear-gradient(135deg, rgba(255,45,240,0.16), rgba(45,252,255,0.08));
+  --title-grad: linear-gradient(180deg, #2dfcff 0%, #b32dff 55%, #ff2df0 100%);
+  --title-grad-shadow: drop-shadow(0 0 12px rgba(255,45,240,0.55));
+
+  /* -- hero: dark cabinet screen with neon grid -- */
+  --hero-bg:
+    linear-gradient(rgba(45,252,255,0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(45,252,255,0.07) 1px, transparent 1px),
+    radial-gradient(1100px 700px at 70% 20%, #241054 0%, #120735 55%, #07040f 100%);
+  --hero-title: #ffffff;
+  --hero-title-shadow: 0 0 8px #ff2df0, 0 0 28px rgba(255,45,240,0.6), 4px 4px 0 #38006b;
+  --hero-stat-shadow: 0 0 10px rgba(45,252,255,0.8), 3px 3px 0 #38006b;
+  --hero-ink: #e8e6ff;
+  --hero-ink-soft: #b9b3ea;
+  --hero-ink-dim: #8b84c4;
+  --hero-pill-border: rgba(45,252,255,0.6);
+  --hero-pill-bg: rgba(45,252,255,0.08);
+  --particle-color: rgba(45,252,255,0.5);
+  --particle-opacity: 0.4;
+  --particle-shape: square;
+
+  /* -- nav -- */
+  --nav-bg: rgba(7, 4, 15, 0.78);
+  --nav-bg-scrolled: rgba(7, 4, 15, 0.95);
+
+  /* -- geometry: hard 8-bit corners, chunkier notches -- */
+  --radius: 0px;
+  --radius-sm: 0px;
+  --dot-radius: 0px;
+  --maxw: 1120px;
+  --notch: polygon(0 8px, 8px 0, calc(100% - 8px) 0, 100% 8px, 100% calc(100% - 8px), calc(100% - 8px) 100%, 8px 100%, 0 calc(100% - 8px));
+  --notch-sm: polygon(0 4px, 4px 0, calc(100% - 4px) 0, 100% 4px, 100% calc(100% - 4px), calc(100% - 4px) 100%, 4px 100%, 0 calc(100% - 4px));
+
+  /* -- effects: phosphor glow everywhere -- */
+  --mark-ring: 0 0 0 2px #5a0057, 0 0 16px rgba(255,45,240,0.7);
+  --card-ring: 0 0 0 2px var(--border-strong);
+  --chip-ring: 0 0 0 1.5px var(--border);
+  --card-shadow: drop-shadow(0 12px 30px rgba(0,0,0,0.7)) drop-shadow(0 0 14px rgba(255,45,240,0.12));
+  --card-hover-glow: drop-shadow(0 0 24px rgba(45,252,255,0.5));
+  --cta-hover-glow: drop-shadow(0 0 18px rgba(255,45,240,0.8));
+  --heading-shadow: 0 0 10px rgba(255,45,240,0.5), 3px 3px 0 #38006b;
+  --card-title: #ffffff;
+
+  /* -- component fills -- */
+  --btn-primary-bg: #1c0e3e;
+  --btn-primary-ink: #2dfcff;
+  --btn-primary-ring: 0 0 0 2px var(--accent-alt), 0 0 14px rgba(45,252,255,0.5);
+  --btn-ghost-bg: rgba(255,45,240,0.08);
+  --btn-ghost-bg-hover: rgba(255,45,240,0.2);
+  --btn-ghost-ink: #ff7df7;
+  --btn-ghost-ring: 0 0 0 2px rgba(255,45,240,0.6);
+  --photo-frame-bg: #1c0e3e;
+  --photo-ring: 0 0 0 3px var(--accent-alt), 0 0 30px rgba(45,252,255,0.45);
+  --photo-vignette: linear-gradient(180deg, rgba(7,4,15,0) 55%, rgba(7,4,15,0.8) 100%);
+  --chip-overlay-bg: rgba(7,4,15,0.78);
+  --art-overlay: linear-gradient(105deg, rgba(7,4,15,0) 52%, rgba(7,4,15,0.55) 100%),
+                 linear-gradient(0deg, rgba(7,4,15,0.6) 0%, rgba(7,4,15,0) 38%);
+  --timeline-rail: linear-gradient(var(--primary), var(--accent-alt), transparent);
+  --timeline-dot: var(--accent-alt);
+  --timeline-dot-ring: 0 0 0 3px var(--primary), 0 0 14px rgba(255,45,240,0.7);
+  --contact-bg: linear-gradient(160deg, #140b30, #07040f);
+  --reveal-duration: .55s;
+}
+
+/* hero grid needs explicit sizing for the two lattice layers */
+[data-section="hero"] { background-size: 42px 42px, 42px 42px, cover; }
+
+::selection { background: rgba(255,45,240,0.5); color: #fff; }
+
+/* CRT scanline overlay across the whole page */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-linear-gradient(0deg,
+    rgba(0,0,0,0.22) 0px, rgba(0,0,0,0.22) 1px,
+    transparent 1px, transparent 3px);
+}
+/* ambient neon corner glows */
+body::after {
+  content: "";
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(700px 480px at 4% 0%, rgba(255,45,240,0.13), transparent 60%),
+    radial-gradient(720px 560px at 100% 12%, rgba(45,252,255,0.10), transparent 55%),
+    radial-gradient(640px 560px at 84% 100%, rgba(179,45,255,0.10), transparent 60%);
+}
+
+/* pixel fonts need smaller sizes than the default theme's display font */
+.hero-copy h1 { font-size: clamp(1.9rem, 4.6vw, 3.4rem); line-height: 1.25; }
+.sec-title { font-size: clamp(1.3rem, 3vw, 2rem); line-height: 1.4; }
+.project .ptitle { font-size: 1.15rem; line-height: 1.5; }
+.contact-card h2 { font-size: clamp(1.3rem, 3.2vw, 2rem); line-height: 1.45; }
+.tl-item h4, .skill-card h4, .focus-card h4 { font-size: 0.85rem; line-height: 1.6; }
+.logo { font-size: 13px; }
+.btn { font-size: 11px; }
+.nav-cta { font-size: 10.5px; }
+.pill, .area-chip { font-size: 10px; }
+.hero-stats .stat .num { font-size: 1.3rem; }
+
+/* ---- theme flourish: arcade sprites in the hero decoration hooks ---------- */
+.px { position: absolute; z-index: 0; pointer-events: none; image-rendering: pixelated; }
+/* invader-ish blocks drawn with box-shadow pixels */
+.px-a { left: 6%; top: 22%; width: 6px; height: 6px; background: transparent;
+  box-shadow: 6px 0 #2dfcff, 18px 0 #2dfcff, 0 6px #2dfcff, 6px 6px #2dfcff, 12px 6px #2dfcff, 18px 6px #2dfcff, 24px 6px #2dfcff,
+    0 12px #2dfcff, 12px 12px #2dfcff, 24px 12px #2dfcff, 6px 18px #2dfcff, 18px 18px #2dfcff;
+  animation: floaty 5s ease-in-out infinite; filter: drop-shadow(0 0 6px #2dfcff); }
+.px-b { left: 10%; top: 56%; width: 22px; height: 22px; background: #ff2df0;
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  animation: floaty 6s ease-in-out infinite; filter: drop-shadow(0 0 8px #ff2df0); }
+.px-c { right: 7%; top: 62%; width: 6px; height: 6px; background: transparent;
+  box-shadow: 6px 0 #ffe500, 18px 0 #ffe500, 0 6px #ffe500, 6px 6px #ffe500, 12px 6px #ffe500, 18px 6px #ffe500, 24px 6px #ffe500,
+    0 12px #ffe500, 12px 12px #ffe500, 24px 12px #ffe500, 6px 18px #ffe500, 18px 18px #ffe500;
+  animation: floaty 4.5s ease-in-out infinite; filter: drop-shadow(0 0 6px #ffe500); }
+.px-d { right: 12%; top: 18%; width: 20px; height: 20px; background: #39ff14; border-radius: 50%;
+  box-shadow: inset -5px -5px 0 rgba(0,0,0,0.3);
+  animation: floaty 5.5s ease-in-out infinite; filter: drop-shadow(0 0 8px #39ff14); }
+.px-e { left: 45%; top: 14%; width: 24px; height: 24px; background: #2dfcff;
+  clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: twinkle 2.4s ease-in-out infinite; filter: drop-shadow(0 0 8px #2dfcff); }
+@keyframes floaty { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-14px); } }
+@keyframes twinkle { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }

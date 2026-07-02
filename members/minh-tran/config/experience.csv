@@ -1,0 +1,4 @@
+# experience.csv — one row per job, newest first. Columns: company,role,location,start_date,end_date,description,logo_file — see experience.csv.md for full column docs. Lines starting with # are ignored by the parser.
+company,role,location,start_date,end_date,description,logo_file
+VNG Game Studios,Senior Gameplay Engineer,Ho Chi Minh City · Vietnam,2021-04,present,"Own combat systems and live-ops event tech on a top-grossing mobile zombie shooter. Led the boss-encounter framework rewrite that cut new-boss build time from 3 weeks to 4 days.",vng-game-studios.png
+Amanotes,Gameplay Programmer,Ho Chi Minh City · Vietnam,2017-08,2021-03,"Built core rhythm-gameplay and level tooling across two music titles with 50M+ combined downloads. Owned the beat-map import pipeline and in-editor preview tools.",amanotes.png

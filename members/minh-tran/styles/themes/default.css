@@ -1,0 +1,135 @@
+/* =============================================================================
+   themes/default.css — "Pixel Ember" skin (the reference petthoven look).
+   A theme file owns ART STYLE ONLY: colors, fonts, gradients, shadows, corner
+   geometry, decorative animations. It must NOT define layout, grid, or spacing —
+   that is base.css territory. To create a new theme, copy this file, change the
+   tokens (and optional flourish rules at the bottom), save it as
+   styles/themes/<theme-name>.css, then set `theme: "<theme-name>"` in
+   config/site.yaml.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=VT323&display=swap');
+
+:root {
+  /* -- typography -- */
+  --font-display: 'Pixelify Sans', system-ui, sans-serif;
+  --font-body: 'Be Vietnam Pro', system-ui, sans-serif;
+  --font-mono: 'VT323', monospace;
+  --heading-tracking: 0.5px;
+
+  /* -- surfaces & text -- */
+  --bg: #1a0f08;
+  --bg-2: #140c06;
+  --surface: #20140b;
+  --surface-2: #2c1c0f;
+  --border: rgba(243, 106, 34, 0.22);
+  --border-strong: rgba(243, 106, 34, 0.55);
+  --text: #f6ece2;
+  --muted: #d7bfa7;
+  --muted-2: #a1846b;
+
+  /* -- brand -- */
+  --primary: #f36a22;
+  --primary-2: #ff9145;
+  --accent-alt: #ffd21a;          /* gold — stats, timeline dots */
+  --on-primary: #2a1000;          /* ink used on top of primary/gradient fills */
+  --live-dot: #1affe9;
+  --grad: linear-gradient(135deg, #ff9145 0%, #f36a22 52%, #de2e0b 100%);
+  --grad-soft: linear-gradient(135deg, rgba(243,106,34,0.18), rgba(222,46,11,0.10));
+  --title-grad: linear-gradient(180deg, #ffd21a 0%, #ff9145 45%, #f36a22 100%);
+  --title-grad-shadow: drop-shadow(0 2px 0 rgba(120,40,0,0.35));
+
+  /* -- hero -- */
+  --hero-bg: radial-gradient(1200px 760px at 72% 26%, #ff8535 0%, #f0621c 42%, #d5480f 74%, #ad380b 100%);
+  --hero-title: #fff5ea;
+  --hero-title-shadow: 4px 4px 0 #a3350a, 7px 7px 0 rgba(70,20,0,0.35);
+  --hero-stat-shadow: 3px 3px 0 #a3350a;
+  --hero-ink: #2a1000;
+  --hero-ink-soft: #3a1c08;
+  --hero-ink-dim: #4a2510;
+  --hero-pill-border: rgba(42,16,0,0.55);
+  --hero-pill-bg: rgba(42,16,0,0.25);
+  --particle-color: rgba(60,24,4,0.55);
+  --particle-opacity: 0.3;
+  --particle-shape: square;       /* read by main.js: "square" or "round" */
+
+  /* -- nav -- */
+  --nav-bg: rgba(18, 11, 6, 0.72);
+  --nav-bg-scrolled: rgba(18, 11, 6, 0.94);
+
+  /* -- geometry: pixel-notched corners instead of border-radius -- */
+  --radius: 0px;
+  --radius-sm: 0px;
+  --dot-radius: 0px;
+  --maxw: 1120px;
+  --notch: polygon(0 11px, 11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px));
+  --notch-sm: polygon(0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px));
+
+  /* -- effects -- */
+  --mark-ring: 0 0 0 2px #7a3300;
+  --card-ring: 0 0 0 2px var(--border-strong);
+  --chip-ring: 0 0 0 1.5px var(--border);
+  --card-shadow: drop-shadow(0 16px 34px rgba(0,0,0,0.5));
+  --card-hover-glow: drop-shadow(0 0 26px rgba(243,106,34,0.45));
+  --cta-hover-glow: drop-shadow(0 8px 16px rgba(243,106,34,0.6));
+  --heading-shadow: 2px 2px 0 rgba(120,40,0,0.35);
+  --card-title: #fff5ea;
+
+  /* -- component fills -- */
+  --btn-primary-bg: #2a1206;
+  --btn-primary-ink: #ffcf8a;
+  --btn-primary-ring: 0 0 0 2px var(--primary);
+  --btn-ghost-bg: rgba(255,240,225,0.5);
+  --btn-ghost-bg-hover: rgba(255,240,225,0.85);
+  --btn-ghost-ink: #2a1000;
+  --btn-ghost-ring: 0 0 0 2px rgba(42,16,0,0.55);
+  --photo-frame-bg: #2a1206;
+  --photo-ring: 0 0 0 3px var(--accent-alt), 0 24px 60px -24px rgba(70,20,0,0.7);
+  --photo-vignette: linear-gradient(180deg, rgba(30,12,2,0) 55%, rgba(30,12,2,0.72) 100%);
+  --chip-overlay-bg: rgba(20,10,4,0.72);
+  --art-overlay: linear-gradient(105deg, rgba(20,10,4,0) 52%, rgba(20,10,4,0.5) 100%),
+                 linear-gradient(0deg, rgba(20,10,4,0.55) 0%, rgba(20,10,4,0) 38%);
+  --timeline-rail: linear-gradient(var(--primary), transparent);
+  --timeline-dot: var(--accent-alt);
+  --timeline-dot-ring: 0 0 0 3px var(--primary), 0 0 0 7px rgba(243,106,34,0.15);
+  --contact-bg: linear-gradient(160deg, var(--surface), var(--bg-2));
+  --reveal-duration: .7s;
+}
+
+::selection { background: rgba(243,106,34,0.4); color: #fff; }
+
+/* ambient background glows */
+body::before {
+  content: "";
+  position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(800px 520px at 8% 2%, rgba(243,106,34,0.14), transparent 60%),
+    radial-gradient(760px 640px at 100% 8%, rgba(255,210,26,0.06), transparent 55%),
+    radial-gradient(700px 620px at 80% 100%, rgba(26,255,233,0.05), transparent 60%);
+}
+
+/* ---- theme flourish: floating pixel sprites in the hero ----------------------
+   .hero-decor children are injected by main.js as plain <span class="px ...">
+   hooks; each theme decides what (if anything) they look like. */
+.px { position: absolute; z-index: 0; pointer-events: none; image-rendering: pixelated; }
+.px-a { /* coin */ left: 5%; top: 24%; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent-alt); border: 3px solid #a86a00;
+  box-shadow: inset 5px 5px 0 rgba(255,255,255,0.45), inset -5px -5px 0 rgba(0,0,0,0.15);
+  animation: floaty 4.5s ease-in-out infinite; }
+.px-b { /* green block */ left: 9%; top: 52%; width: 26px; height: 26px; --rot: -8deg;
+  background: #59e06a; border: 3px solid #1c6b2a;
+  box-shadow: inset -6px -6px 0 rgba(0,0,0,0.18), inset 6px 6px 0 rgba(255,255,255,0.35);
+  animation: floaty 5.5s ease-in-out infinite; }
+.px-c { /* gold block */ right: 6%; top: 60%; width: 26px; height: 26px; --rot: 10deg;
+  background: var(--accent-alt); border: 3px solid #7a4a00;
+  box-shadow: inset -6px -6px 0 rgba(0,0,0,0.18), inset 6px 6px 0 rgba(255,255,255,0.35);
+  animation: floaty 6s ease-in-out infinite; }
+.px-d { /* coin right */ right: 11%; top: 20%; width: 26px; height: 26px; border-radius: 50%;
+  background: var(--accent-alt); border: 3px solid #a86a00;
+  box-shadow: inset 5px 5px 0 rgba(255,255,255,0.45), inset -5px -5px 0 rgba(0,0,0,0.15);
+  animation: floaty 5s ease-in-out infinite; }
+.px-e { /* sparkle */ left: 46%; top: 16%; width: 26px; height: 26px;
+  background: #ff5ea8; clip-path: polygon(50% 0, 58% 42%, 100% 50%, 58% 58%, 50% 100%, 42% 58%, 0 50%, 42% 42%);
+  animation: twinkle 2.6s ease-in-out infinite; }
+@keyframes floaty { 0%, 100% { transform: translateY(0) rotate(var(--rot, 0deg)); } 50% { transform: translateY(-14px) rotate(var(--rot, 0deg)); } }
+@keyframes twinkle { 0%, 100% { opacity: .35; transform: scale(.85); } 50% { opacity: 1; transform: scale(1.1); } }

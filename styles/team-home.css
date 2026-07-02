@@ -1,0 +1,101 @@
+/* =============================================================================
+   team-home.css — styling for the team home page (member card grid).
+   Shares the "Pixel Ember" identity of the default member theme, but is
+   independent of the member theme system: reskinning a member never touches
+   this file, and vice versa.
+   ============================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Be+Vietnam+Pro:wght@400;500;600;700&family=VT323&display=swap');
+
+:root {
+  --bg: #1a0f08;
+  --surface: #20140b;
+  --surface-2: #2c1c0f;
+  --border: rgba(243, 106, 34, 0.22);
+  --border-strong: rgba(243, 106, 34, 0.55);
+  --text: #f6ece2;
+  --muted: #d7bfa7;
+  --muted-2: #a1846b;
+  --primary: #f36a22;
+  --primary-2: #ff9145;
+  --gold: #ffd21a;
+  --grad: linear-gradient(135deg, #ff9145 0%, #f36a22 52%, #de2e0b 100%);
+  --maxw: 1120px;
+  --notch: polygon(0 11px, 11px 0, calc(100% - 11px) 0, 100% 11px, 100% calc(100% - 11px), calc(100% - 11px) 100%, 11px 100%, 0 calc(100% - 11px));
+  --notch-sm: polygon(0 6px, 6px 0, calc(100% - 6px) 0, 100% 6px, 100% calc(100% - 6px), calc(100% - 6px) 100%, 6px 100%, 0 calc(100% - 6px));
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Be Vietnam Pro', system-ui, sans-serif;
+  background: var(--bg); color: var(--text); line-height: 1.65;
+  -webkit-font-smoothing: antialiased; overflow-x: hidden;
+}
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(800px 520px at 8% 2%, rgba(243,106,34,0.14), transparent 60%),
+    radial-gradient(760px 640px at 100% 8%, rgba(255,210,26,0.06), transparent 55%);
+}
+h1, h2, h3 { font-family: 'Pixelify Sans', sans-serif; line-height: 1.15; letter-spacing: .5px; }
+a { color: inherit; text-decoration: none; }
+img { max-width: 100%; display: block; }
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 24px; }
+
+/* ---- hero ---- */
+.team-hero {
+  position: relative; padding: 110px 0 90px; text-align: center; overflow: hidden;
+  background: radial-gradient(1200px 700px at 50% -10%, #f0621c 0%, #ad380b 45%, var(--bg) 100%);
+}
+#team-canvas { position: absolute; inset: 0; width: 100%; height: 100%; opacity: .25; }
+.hero-inner { position: relative; z-index: 1; }
+.team-logo { width: 84px; height: 84px; margin: 0 auto 26px; image-rendering: pixelated;
+  filter: drop-shadow(0 8px 22px rgba(0,0,0,0.5)); }
+.team-hero h1 {
+  font-size: clamp(2.6rem, 6vw, 4.4rem); color: #fff5ea;
+  text-shadow: 4px 4px 0 #a3350a, 7px 7px 0 rgba(70,20,0,0.35);
+}
+.team-hero .tagline { font-family: 'VT323', monospace; font-size: clamp(1.2rem, 2.6vw, 1.6rem); color: #ffe9d2; margin-top: 14px; letter-spacing: 1px; }
+.team-hero .description { max-width: 640px; margin: 18px auto 0; color: #ffd9bd; font-size: 1.05rem; }
+
+/* ---- member grid ---- */
+main { padding: 80px 24px 40px; }
+.sec-head { margin-bottom: 40px; }
+.sec-index { font-family: 'VT323', monospace; color: var(--primary); font-size: 22px; letter-spacing: 2px; text-transform: uppercase; }
+
+.member-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 28px; }
+.member-card {
+  display: block; overflow: hidden; position: relative;
+  background: var(--surface); clip-path: var(--notch);
+  box-shadow: 0 0 0 2px var(--border-strong);
+  filter: drop-shadow(0 16px 34px rgba(0,0,0,0.5));
+  transition: transform .3s, filter .3s;
+}
+.member-card:hover { transform: translateY(-6px); filter: drop-shadow(0 0 26px rgba(243,106,34,0.45)); }
+.member-card .photo { position: relative; aspect-ratio: 4 / 3.4; overflow: hidden; background: #0b0f16; }
+.member-card .photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 20%;
+  transition: transform .5s cubic-bezier(.2,.7,.2,1); }
+.member-card:hover .photo img { transform: scale(1.05); }
+.member-card .photo::after { content: ""; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(32,20,11,0) 55%, rgba(32,20,11,0.9) 100%); }
+.member-card .body { padding: 20px 22px 24px; }
+.member-card h3 { font-size: 1.4rem; color: #fff5ea; text-shadow: 2px 2px 0 rgba(120,40,0,0.4); }
+.member-card .role { font-family: 'VT323', monospace; font-size: 17px; color: var(--primary-2); letter-spacing: .5px; margin-top: 2px; }
+.member-card .blurb { color: var(--muted); font-size: 14px; margin-top: 10px; }
+.member-card .visit {
+  display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; padding: 8px 14px;
+  clip-path: var(--notch-sm); background: var(--grad); color: #2a1000;
+  font-family: 'Pixelify Sans', sans-serif; font-weight: 600; font-size: 13px;
+  box-shadow: 0 0 0 2px #7a3300; transition: transform .2s;
+}
+.member-card:hover .visit { transform: translateX(4px); }
+
+/* ---- footer ---- */
+footer { padding: 40px 0; border-top: 2px solid var(--border); margin-top: 60px; }
+.foot-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 16px; color: var(--muted-2); font-size: 13.5px; }
+
+@media (max-width: 540px) {
+  .team-hero { padding: 80px 0 60px; }
+  main { padding: 56px 16px 24px; }
+}

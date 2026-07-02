@@ -1,0 +1,63 @@
+# =============================================================================
+# site.yaml — identity, hero content, social links, and active theme.
+# Every field below is read at page load by scripts/main.js.
+# Keys are snake_case. Quote all string values.
+# =============================================================================
+
+# Full display name shown in the hero section and nav logo. Plain text, max 40 chars.
+name: "Jamie Codewell"
+
+# Browser tab title. Plain text. Convention: "<name> — <role>".
+title: "Jamie Codewell — Gameplay Programmer · Indie Game Developer"
+
+# Short professional role line under the name in the hero. Plain text.
+# The part before the first "·" is rendered bold.
+role: "Gameplay Programmer · Indie Game Developer"
+
+# One-to-two sentence tagline paragraph in the hero. Plain text, ~200 chars max.
+tagline: "I turn game design ideas into tight, responsive gameplay — prototyped in a weekend, polished until the input buffer feels invisible."
+
+# Two-letter monogram shown in the square nav logo mark. Exactly 2 uppercase letters.
+logo_initials: "JC"
+
+# City / country line shown in the hero meta row. Plain text.
+location: "Da Nang, Vietnam"
+
+# Public contact email. Used in the hero meta row and the nav CTA mailto link.
+email: "jamie.codewell@example.com"
+
+# Availability banner text in the small pill above the name. Plain text, short.
+# Leave as "" (empty quotes) to hide the pill.
+availability: "Open to gameplay & tools programming roles"
+
+# Path to the hero portrait image, relative to this member's folder.
+# Recommended: 4:5 portrait JPEG, >= 600px wide, placed in assets/about/.
+photo: "assets/about/portrait.jpg"
+
+# Short caption chip overlaid on the bottom of the portrait. Plain text. "" to hide.
+photo_caption: "Shipping small games since 2019"
+
+# Active visual theme. Must match a CSS filename (without .css) inside styles/themes/.
+# Example: "default" loads styles/themes/default.css. Changing ONLY this value
+# (plus adding the matching theme file) reskins the whole page.
+theme: "default"
+
+# Hero stats row: up to 4 entries, each a big value + small label.
+# value: short display string (numbers/symbols OK). label: what it measures.
+stats:
+  - value: "12"          # big highlighted figure
+    label: "Game jams finished"   # small caption under the figure
+  - value: "3"
+    label: "Titles shipped"
+  - value: "6+ yrs"
+    label: "Making games"
+
+# Social / external links. Rendered in the nav and footer.
+# label: display text. url: full https:// URL (or mailto:).
+social_links:
+  - label: "GitHub"
+    url: "https://github.com/example-jamie"
+  - label: "itch.io"
+    url: "https://example-jamie.itch.io"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/example-jamie"

@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<!--
+  MEMBER PORTFOLIO SHELL — structure only.
+  All visible text comes from /config/*.yaml and /config/*.csv at runtime.
+  Do NOT hardcode content here. Do NOT remove or rename data-section attributes:
+  nav, hero, about, projects, experience, skills, contact, footer.
+  Art-style changes belong in /styles/themes/<name>.css — never in base.css or this file.
+-->
+<title>Member Portfolio</title>
+<meta name="description" content="Team member portfolio" />
+<link rel="stylesheet" href="styles/base.css" />
+<script src="scripts/theme-loader.js"></script>
+</head>
+<body class="theme-loading">
+
+<header class="nav" id="nav" data-section="nav">
+  <div class="wrap nav-inner">
+    <a href="#top" class="logo" data-slot="logo"></a>
+    <nav class="nav-links" id="navLinks" data-slot="nav-links"></nav>
+    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+
+<main>
+  <section class="hero" id="top" data-section="hero">
+    <canvas id="hero-canvas" aria-hidden="true"></canvas>
+    <div class="hero-decor" data-slot="hero-decor" aria-hidden="true"></div>
+    <div class="wrap hero-grid">
+      <div class="hero-copy" data-slot="hero-copy"></div>
+      <div class="hero-photo" data-slot="hero-photo"></div>
+    </div>
+  </section>
+
+  <section id="about" data-section="about">
+    <div class="wrap">
+      <div class="sec-head reveal" data-slot="about-head"></div>
+      <div class="about-grid">
+        <div class="about-text reveal" data-slot="about-text"></div>
+        <div class="focus-card reveal" data-slot="about-focus"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" data-section="projects">
+    <div class="wrap">
+      <div class="sec-head reveal" data-slot="projects-head"></div>
+      <div class="projects" data-slot="projects-list"></div>
+    </div>
+  </section>
+
+  <section id="experience" data-section="experience">
+    <div class="wrap">
+      <div class="sec-head reveal" data-slot="experience-head"></div>
+      <div class="timeline reveal" data-slot="experience-timeline"></div>
+    </div>
+  </section>
+
+  <section id="skills" data-section="skills">
+    <div class="wrap">
+      <div class="sec-head reveal" data-slot="skills-head"></div>
+      <div class="skills-grid" data-slot="skills-grid"></div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact" data-section="contact">
+    <div class="wrap">
+      <div class="contact-card reveal" data-slot="contact-card"></div>
+    </div>
+  </section>
+</main>
+
+<footer data-section="footer">
+  <div class="wrap foot-inner" data-slot="footer"></div>
+</footer>
+
+<script src="scripts/main.js"></script>
+</body>
+</html>

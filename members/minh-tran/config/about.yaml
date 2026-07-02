@@ -1,0 +1,35 @@
+# =============================================================================
+# about.yaml — the "About" section: heading, paragraphs, and focus-area chips.
+# =============================================================================
+
+# Small numbered kicker above the section title. Plain text. Keep the "NN /" prefix style.
+section_index: "01 / About"
+
+# Section heading (h2). Plain text, one line.
+heading: "Combat systems, live games, real frame budgets"
+
+# Body paragraphs, in order. Plain text; wrap a phrase in **double asterisks**
+# to render it bold/highlighted. 2–4 paragraphs recommended.
+paragraphs:
+  - "I've spent most of my career inside **live mobile shooters** — games where a bad tuning number ships to millions of players overnight. That environment taught me to instrument first, tune second, and never trust a change I can't measure."
+  - "My home turf is **combat and gameplay systems**: weapon handling, enemy AI state machines, damage pipelines, and the event systems that let designers build seasonal content without engineering time."
+  - "I also do the unglamorous work that keeps a live game alive: **performance profiling, memory budgets, crash triage**, and the migration projects nobody volunteers for."
+
+# Title of the focus-areas card (right column). Plain text; emoji prefix welcome.
+focus_title: "🎯 Areas I work across"
+
+# Focus-area chips. label: short skill/area name (1–3 words).
+# highlight: true renders the chip in the accent style (use for at most 1–2 chips).
+focus_areas:
+  - label: "Combat systems"
+    highlight: true      # accent-colored chip
+  - label: "Enemy AI"
+    highlight: false
+  - label: "Live-ops events"
+    highlight: false
+  - label: "Performance"
+    highlight: false
+  - label: "Game servers"
+    highlight: false
+  - label: "Tools"
+    highlight: false

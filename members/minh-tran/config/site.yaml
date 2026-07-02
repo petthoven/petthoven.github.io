@@ -1,0 +1,61 @@
+# =============================================================================
+# site.yaml — identity, hero content, social links, and active theme.
+# Every field below is read at page load by scripts/main.js.
+# Keys are snake_case. Quote all string values.
+# =============================================================================
+
+# Full display name shown in the hero section and nav logo. Plain text, max 40 chars.
+name: "Minh Tran"
+
+# Browser tab title. Plain text. Convention: "<name> — <role>".
+title: "Minh Tran — Senior Gameplay Engineer · Mobile Games"
+
+# Short professional role line under the name in the hero. Plain text.
+# The part before the first "·" is rendered bold.
+role: "Senior Gameplay Engineer · Mobile Games"
+
+# One-to-two sentence tagline paragraph in the hero. Plain text, ~200 chars max.
+tagline: "Eight years of shipping mobile games — combat systems, live-ops events, and the profiling passes that keep a raid mode at 60 fps on a budget phone."
+
+# Two-letter monogram shown in the square nav logo mark. Exactly 2 uppercase letters.
+logo_initials: "MT"
+
+# City / country line shown in the hero meta row. Plain text.
+location: "Ho Chi Minh City, Vietnam"
+
+# Public contact email. Used in the hero meta row and the nav CTA mailto link.
+email: "minh.tran@example.com"
+
+# Availability banner text in the small pill above the name. Plain text, short.
+# Leave as "" (empty quotes) to hide the pill.
+availability: "Building live mobile shooters at VNG"
+
+# Path to the hero portrait image, relative to this member's folder.
+# Recommended: 4:5 portrait JPEG, >= 600px wide, placed in assets/about/.
+photo: "assets/about/portrait.jpg"
+
+# Short caption chip overlaid on the bottom of the portrait. Plain text. "" to hide.
+photo_caption: "Shipping mobile games since 2017"
+
+# Active visual theme. Must match a CSS filename (without .css) inside styles/themes/.
+# Example: "default" loads styles/themes/default.css. Changing ONLY this value
+# (plus adding the matching theme file) reskins the whole page.
+theme: "default"
+
+# Hero stats row: up to 4 entries, each a big value + small label.
+# value: short display string (numbers/symbols OK). label: what it measures.
+stats:
+  - value: "50M+"        # big highlighted figure
+    label: "Downloads shipped"   # small caption under the figure
+  - value: "4"
+    label: "Live titles"
+  - value: "8 yrs"
+    label: "Game development"
+
+# Social / external links. Rendered in the nav and footer.
+# label: display text. url: full https:// URL (or mailto:).
+social_links:
+  - label: "GitHub"
+    url: "https://github.com/example-minhtran"
+  - label: "LinkedIn"
+    url: "https://www.linkedin.com/in/example-minhtran"

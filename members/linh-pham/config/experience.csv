@@ -1,0 +1,4 @@
+# experience.csv — one row per job, newest first. Columns: company,role,location,start_date,end_date,description,logo_file — see experience.csv.md for full column docs. Lines starting with # are ignored by the parser.
+company,role,location,start_date,end_date,description,logo_file
+Gameloft,Technical Artist,Hanoi · Vietnam,2020-09,present,"Own the stylized rendering stack and UI motion system on a live racing franchise. Built the design-token pipeline that lets a seasonal rebrand ship in two days instead of two sprints.",gameloft.png
+Independent,Freelance UI Artist → Tech Artist,Remote,2018-01,2020-08,"Started in UI art for indie clients, drifted steadily toward shaders and tooling. Delivered 12+ projects — icon systems, HUD packs, and custom Unity editor tools.",studio-freelance.png
